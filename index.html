@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari Kita — Kenangan Yang Selalu Ada</title>
+  <meta name="description"
+    content="Sebuah ruang kecil yang aku buat untuk menyimpan setiap kenangan yang telah kita lalui bersama." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    <div class="scroll-progress-dot" id="scroll-progress-heart"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--           INTRO POPUP OVERLAY               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-card">
+      <div class="intro-rose">
+        <div class="intro-flower-wrap">
+          <div class="intro-flower-glow"></div>
+          <img src="intro_flower.png" alt="Bunga" class="intro-flower-img" />
+        </div>
+      </div>
+      <div class="intro-hearts">
+        <span class="floating-heart" style="--delay:0s">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </span>
+        <span class="floating-heart" style="--delay:0.6s">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </span>
+        <span class="floating-heart" style="--delay:1.2s">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </span>
+        <span class="floating-heart" style="--delay:1.8s">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </span>
+        <span class="floating-heart" style="--delay:2.4s">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </span>
+      </div>
+      <h2 class="intro-title">Untuk Kalya...</h2>
+      <p class="intro-subtitle">Kutulis lembaran kecil ini khusus untukmu,<br>sebagai ruang kenangan kita bersama. 🤍
+      </p>
+      <p class="intro-note">
+        <i data-lucide="headphones" class="icon-xs"></i>
+        Disarankan menggunakan earphone.
+      </p>
+      <button id="intro-btn" class="intro-btn" onclick="startJourney()">
+        <i data-lucide="heart" class="icon-sm btn-heart-icon"></i>
+        <span>Mulai Perjalanan</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--           FLOATING MUSIC PLAYER             -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="music-player" class="music-player hidden" onclick="expandPlayer(event)">
+    <button id="minimize-player-btn" class="minimize-player-btn" onclick="toggleMinimizePlayer(event)" title="Perkecil">
+      <i data-lucide="chevron-down" class="icon-minimize"></i>
+    </button>
+    <div class="music-disc">
+      <i data-lucide="music" class="disc-lucide-icon"></i>
+    </div>
+    <div class="music-info">
+      <span id="song-name" class="song-name">Drop Dead</span>
+      <span id="song-artist" class="song-artist">— Olivia Rodrigo</span>
+    </div>
+    <div class="music-controls">
+      <button id="prev-btn" class="ctrl-btn" onclick="prevSong()" title="Sebelumnya">
+        <i data-lucide="skip-back" class="icon-ctrl"></i>
+      </button>
+      <button id="play-pause-btn" class="ctrl-btn play-btn" onclick="togglePlay()" title="Play/Pause">
+        <i data-lucide="pause" class="icon-ctrl" id="play-icon"></i>
+      </button>
+      <button id="next-btn" class="ctrl-btn" onclick="nextSong()" title="Selanjutnya">
+        <i data-lucide="skip-forward" class="icon-ctrl"></i>
+      </button>
+    </div>
+    <div class="volume-row">
+      <i data-lucide="volume-1" class="icon-xs vol-icon"></i>
+      <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="0.7"
+        oninput="setVolume(this.value)" />
+      <i data-lucide="volume-2" class="icon-xs vol-icon"></i>
+    </div>
+    <a id="spotify-btn" class="spotify-open-btn" href="https://open.spotify.com/search/Drop%20Dead%20Olivia%20Rodrigo"
+      target="_blank" title="Putar di Spotify">
+      <svg viewBox="0 0 24 24" fill="currentColor" class="spotify-icon">
+        <path
+          d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+      </svg>
+      Putar di Spotify
+    </a>
+  </div>
+
+  <!-- Hidden Audio Element -->
+  <audio id="bg-audio" loop preload="auto"></audio>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--           FLOATING NAV                      -->
+  <!-- ═══════════════════════════════════════════ -->
+  <nav id="float-nav" class="float-nav">
+    <a href="#hero" class="nav-brand">
+      <i data-lucide="heart" class="icon-xs nav-heart"></i>
+      Hari Kita
+    </a>
+    <a href="#counter" id="nav-counter">Waktu</a>
+    <a href="#timeline" id="nav-timeline">Cerita</a>
+    <a href="#gallery" id="nav-gallery">Galeri</a>
+    <a href="#reasons" id="nav-reasons">Syukur</a>
+    <a href="#bucketlist" id="nav-bucket">Impian</a>
+    <a href="#interactive-zone" id="nav-interactive">Game</a>
+    <a href="#untuk-kita" id="nav-untuk">Kita</a>
+    <a href="#secret-letter" id="nav-letter">Surat</a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--                 HERO SECTION                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="hero" class="hero-section">
+    <div class="hero-particles" id="hero-particles"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-photo-wrapper">
+        <div class="hero-photo-ring"></div>
+        <img src="couple_hero.jpeg" alt="Foto Kita" class="hero-photo" id="hero-photo" />
+        <div class="hero-photo-glow"></div>
+      </div>
+
+      <div class="hero-names">
+        <span class="name-left">Kalya</span>
+        <span class="heart-divider">
+          <svg class="heart-svg" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </span>
+        <span class="name-right">Zuhrul</span>
+      </div>
+
+      <h1 class="hero-title">Hari Kita <span class="hero-heart">
+          <svg class="hero-heart-svg" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </span></h1>
+      <p class="hero-subtitle">"Kalau suatu hari kamu ragu apakah kamu dicintai,<br class="br-desktop" /> buka halaman
+        ini — dan ingat betapa berharganya kamu."</p>
+
+      <button class="hero-btn" id="start-btn" onclick="startJourneyFromHero()">
+        <span class="btn-text">Mulai Perjalanan Kita</span>
+        <i data-lucide="arrow-right" class="icon-sm btn-arrow"></i>
+      </button>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-arrow"></div>
+      <span>Gulir perlahan ke bawah</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--            COUNTER HARI BERSAMA             -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="counter" class="counter-section">
+    <div class="section-label">
+      <i data-lucide="clock" class="icon-label"></i>
+      Waktu Kita
+    </div>
+    <h2 class="section-title">Hari Ke-<span id="counter-days-big" class="counter-big-num">0</span></h2>
+    <p class="section-sub">Kita sudah bersama selama</p>
+
+    <div class="counter-grid">
+      <div class="counter-card">
+        <div class="counter-num" id="c-days">000</div>
+        <div class="counter-label">Hari</div>
+      </div>
+      <div class="counter-sep">:</div>
+      <div class="counter-card">
+        <div class="counter-num" id="c-hours">00</div>
+        <div class="counter-label">Jam</div>
+      </div>
+      <div class="counter-sep">:</div>
+      <div class="counter-card">
+        <div class="counter-num" id="c-minutes">00</div>
+        <div class="counter-label">Menit</div>
+      </div>
+      <div class="counter-sep">:</div>
+      <div class="counter-card">
+        <div class="counter-num" id="c-seconds">00</div>
+        <div class="counter-label">Detik</div>
+      </div>
+    </div>
+
+    <div class="counter-quote">
+      <div class="quote-line"></div>
+      <p>"Setiap detik yang terlewati adalah saksi nyata<br />bahwa kita senantiasa saling memilih."</p>
+      <div class="quote-line"></div>
+    </div>
+
+    <!-- Teka-Teki Cinta -->
+    <div class="riddle-section" id="riddle-area">
+      <div class="riddle-header">
+        <i data-lucide="sparkles" class="icon-label"></i>
+        <span>Teka-Teki Untuk Kamu</span>
+      </div>
+      <div class="riddle-card" id="riddle-card">
+        <div class="riddle-icon-wrap">
+          <span class="riddle-emoji" id="riddle-emoji">🤔</span>
+        </div>
+        <p class="riddle-question" id="riddle-question">Apa yang tidak pernah habis meski selalu diberikan?</p>
+        <div class="riddle-choices" id="riddle-choices">
+          <button class="riddle-btn" onclick="checkRiddle(this, false)">Waktu</button>
+          <button class="riddle-btn" onclick="checkRiddle(this, true)">Cinta</button>
+          <button class="riddle-btn" onclick="checkRiddle(this, false)">Uang</button>
+        </div>
+        <div class="riddle-answer hidden" id="riddle-answer">
+          <p class="riddle-answer-text" id="riddle-answer-text"></p>
+          <button class="riddle-next-btn" onclick="nextRiddle()">
+            <i data-lucide="arrow-right" class="icon-xs"></i>
+            Teka-Teki Berikutnya
+          </button>
+        </div>
+        <div class="riddle-progress">
+          <span id="riddle-num">1</span> / <span id="riddle-total">5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--           TIMELINE CERITA KITA              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="timeline" class="timeline-section">
+    <div class="section-label">
+      <i data-lucide="book-open" class="icon-label"></i>
+      Cerita Kita
+    </div>
+    <h2 class="section-title">Perjalanan Kita Berdua</h2>
+    <p class="section-sub">Setiap momen kecil yang selalu kuingat</p>
+
+    <div class="timeline-container">
+
+      <div class="timeline-item left" data-aos>
+        <div class="timeline-dot">
+          <i data-lucide="sparkles" class="icon-dot"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-img-wrap">
+            <img src="memory1.jpeg" alt="Pertama Berkenalan" class="timeline-img" />
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">
+              <i data-lucide="calendar" class="icon-xs"></i>
+              Awal Mula Kisah
+            </span>
+            <h3>Awal Berkenalan</h3>
+            <p>Langkah kita pertama kali bertatap dalam sebuah ketidaksengajaan saat berpartisipasi dalam program
+              MagangHub di Lembaga Pemasyarakatan Kelas 2 B Lamongan. Sungguh cara semesta yang tak terduga untuk
+              mempertemukan kita.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right" data-aos>
+        <div class="timeline-dot">
+          <i data-lucide="message-circle" class="icon-dot"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-img-wrap">
+            <img src="memory2.jpeg" alt="Pertama Chat" class="timeline-img" />
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">
+              <i data-lucide="calendar" class="icon-xs"></i>
+              Pesan Pertama
+            </span>
+            <h3>Membuka Obrolan</h3>
+            <p>Setiap baris kalimat darimu menghadirkan senyuman kecil yang sulit disembunyikan. Sejak saat itu, ada
+              ketertarikan yang mulai tumbuh perlahan dalam keheningan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item left" data-aos>
+        <div class="timeline-dot">
+          <i data-lucide="star" class="icon-dot"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-img-wrap">
+            <img src="memory3.JPG" alt="Pertama Bertemu" class="timeline-img" />
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">
+              <i data-lucide="calendar" class="icon-xs"></i>
+              Pertemuan Pertama
+            </span>
+            <h3>Menatap Wajahmu</h3>
+            <p>Ada rasa debar yang tak biasa sebelum kamu tiba. Namun, kehangatan sikapmu seketika mencairkan suasana,
+              membuat waktu berlalu dengan begitu nyaman dan berkesan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right" data-aos>
+        <div class="timeline-dot">
+          <i data-lucide="sun" class="icon-dot"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-img-wrap">
+            <img src="memory4.jpeg" alt="Momen Berdua" class="timeline-img" />
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">
+              <i data-lucide="calendar" class="icon-xs"></i>
+              Hal-Hal Sederhana
+            </span>
+            <h3>Momen Kebersamaan</h3>
+            <p>Tawa lepas tanpa alasan, perbincangan larut malam, hingga panggilan video sederhana yang menemani lelap.
+              Hal-hal kecil itulah yang membuat hubungan ini terasa begitu istimewa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item left" data-aos>
+        <div class="timeline-dot">
+          <i data-lucide="heart" class="icon-dot"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-img-wrap">
+            <img src="memory5.jpeg" alt="Ke Depan" class="timeline-img" />
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-date">
+              <i data-lucide="calendar" class="icon-xs"></i>
+              Menatap Masa Depan
+            </span>
+            <h3>Melangkah Bersama</h3>
+            <p>Seiring berjalannya waktu, rasa kagum dan kasih sayang ini kian bertambah luas. Semoga kita senantiasa
+              dikaruniai kekuatan untuk terus merajut kisah indah di masa-masa mendatang.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--              GALERI KENANGAN                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-label">
+      <i data-lucide="camera" class="icon-label"></i>
+      Kenangan
+    </div>
+    <h2 class="section-title">Galeri Kita</h2>
+    <p class="section-sub">Momen-momen terbaik yang pernah kita abadikan</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox(0)" data-aos>
+        <img src="couple_hero.jpeg" alt="Kenangan 1" />
+        <div class="gallery-overlay">
+          <svg class="gallery-heart" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item gallery-wide" onclick="openLightbox(1)" data-aos>
+        <img src="memory1.jpeg" alt="Kenangan 2" />
+        <div class="gallery-overlay">
+          <svg class="gallery-heart" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(2)" data-aos>
+        <img src="memory2.jpeg" alt="Kenangan 3" />
+        <div class="gallery-overlay">
+          <svg class="gallery-heart" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item gallery-tall" onclick="openLightbox(3)" data-aos>
+        <img src="memory3.JPG" alt="Kenangan 4" />
+        <div class="gallery-overlay">
+          <svg class="gallery-heart" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(4)" data-aos>
+        <img src="memory4.jpeg" alt="Kenangan 5" />
+        <div class="gallery-overlay">
+          <svg class="gallery-heart" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(5)" data-aos>
+        <img src="memory5.jpeg" alt="Kenangan 6" />
+        <div class="gallery-overlay">
+          <svg class="gallery-heart" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--           BEFORE AFTER SLIDER               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="before-after" class="comparison-section" data-aos>
+    <div class="section-label">
+      <i data-lucide="history" class="icon-label"></i>
+      Waktu Berjalan
+    </div>
+    <h2 class="section-title">Dulu &amp; Sekarang</h2>
+    <p class="section-sub">Geser garis di tengah untuk melihat perubahan kita</p>
+
+    <div class="comparison-slider-wrapper">
+      <div class="comparison-slider" id="comparison-slider">
+        <div class="img-before">
+          <img src="couple_before.jpeg" onerror="this.src='memory1.jpeg'" alt="Dulu kita" />
+          <span class="compare-badge badge-before">Dulu</span>
+        </div>
+        <div class="img-after" id="img-after-container">
+          <img src="couple_after.jpeg" onerror="this.src='couple_hero.jpeg'" alt="Sekarang kita" />
+          <span class="compare-badge badge-after">Sekarang</span>
+        </div>
+        <div class="slider-divider" id="slider-divider">
+          <div class="slider-arrow">↔</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="lb-close" onclick="closeLightbox()">
+        <i data-lucide="x" class="icon-sm"></i>
+      </button>
+      <button class="lb-prev" onclick="lbPrev()">
+        <i data-lucide="chevron-left" class="icon-lg"></i>
+      </button>
+      <img id="lb-img" src="" alt="" class="lb-image" />
+      <button class="lb-next" onclick="lbNext()">
+        <i data-lucide="chevron-right" class="icon-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--      ALASAN AKU BERSYUKUR MEMILIKIMU        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="reasons" class="reasons-section">
+    <div class="section-label">
+      <i data-lucide="mail" class="icon-label"></i>
+      Syukurku
+    </div>
+    <h2 class="section-title">Alasan Aku Bersyukur<br />Memilikimu</h2>
+    <p class="section-sub">Geser kartu untuk menemukan lebih banyak alasan</p>
+
+    <div class="flashcard-container">
+      <div class="flashcard-track" id="flashcard-track">
+
+        <div class="flashcard" data-aos>
+          <div class="flashcard-inner">
+            <div class="fc-number">01</div>
+            <div class="fc-icon"><i data-lucide="smile" class="icon-fc"></i></div>
+            <p>"Karena senyummu membuat hariku selalu lebih cerah, bahkan di hari yang paling berat sekalipun."</p>
+          </div>
+        </div>
+
+        <div class="flashcard" data-aos>
+          <div class="flashcard-inner">
+            <div class="fc-number">02</div>
+            <div class="fc-icon"><i data-lucide="hand-heart" class="icon-fc"></i></div>
+            <p>"Karena kamu selalu ada saat aku membutuhkan, tanpa perlu aku minta."</p>
+          </div>
+        </div>
+
+        <div class="flashcard" data-aos>
+          <div class="flashcard-inner">
+            <div class="fc-number">03</div>
+            <div class="fc-icon"><i data-lucide="star" class="icon-fc"></i></div>
+            <p>"Karena kamu membuatku ingin menjadi versi terbaik diriku, setiap harinya."</p>
+          </div>
+        </div>
+
+        <div class="flashcard" data-aos>
+          <div class="flashcard-inner">
+            <div class="fc-number">04</div>
+            <div class="fc-icon"><i data-lucide="shield" class="icon-fc"></i></div>
+            <p>"Karena bersamamu, aku merasa kuat menghadapi apapun yang datang."</p>
+          </div>
+        </div>
+
+        <div class="flashcard" data-aos>
+          <div class="flashcard-inner">
+            <div class="fc-number">05</div>
+            <div class="fc-icon"><i data-lucide="flower-2" class="icon-fc"></i></div>
+            <p>"Karena caramu mencintai aku mengajarkanku arti cinta yang sesungguhnya."</p>
+          </div>
+        </div>
+
+        <div class="flashcard" data-aos>
+          <div class="flashcard-inner">
+            <div class="fc-number">06</div>
+            <div class="fc-icon"><i data-lucide="eye" class="icon-fc"></i></div>
+            <p>"Karena kamu memahami aku, bahkan di saat aku tidak memahami diriku sendiri."</p>
+          </div>
+        </div>
+
+        <div class="flashcard" data-aos>
+          <div class="flashcard-inner">
+            <div class="fc-number">07</div>
+            <div class="fc-icon"><i data-lucide="moon" class="icon-fc"></i></div>
+            <p>"Karena namamu adalah hal pertama yang aku pikirkan setiap pagi dan hal terakhir sebelum tidur."</p>
+          </div>
+        </div>
+
+        <div class="flashcard" data-aos>
+          <div class="flashcard-inner">
+            <div class="fc-number">08</div>
+            <div class="fc-icon"><i data-lucide="home" class="icon-fc"></i></div>
+            <p>"Karena kamu adalah rumah, tempat aku selalu ingin pulang."</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flashcard-nav">
+        <button class="fc-nav-btn" onclick="fcPrev()" id="fc-prev">
+          <i data-lucide="chevron-left" class="icon-sm"></i>
+        </button>
+        <div class="fc-dots" id="fc-dots"></div>
+        <button class="fc-nav-btn" onclick="fcNext()" id="fc-next">
+          <i data-lucide="chevron-right" class="icon-sm"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--          PESAN BERGANTI (QUOTE CAROUSEL)   -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="quote-carousel-section">
+    <div class="quote-carousel-inner">
+      <div class="qc-deco-top">✦ ✧ ✦</div>
+      <div class="qc-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="qc-heart-svg">
+          <path
+            d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+        </svg>
+      </div>
+      <p class="qc-intro">Saat penat melanda hari-harimu,<br />singgahlah sejenak di sini dan ingatlah<br />bahwa kamu
+        tidak pernah berjalan sendiri. 🤍</p>
+      <div class="qc-label">Pesan Untukmu Hari Ini</div>
+      <blockquote class="qc-text" id="daily-msg"></blockquote>
+      <div class="qc-dots" id="qc-dots"></div>
+      <div class="qc-deco-bot">— Bersamamu di setiap langkah, Zuhrul 🤍</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--              BUCKET LIST KITA               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="bucketlist" class="bucket-section">
+    <div class="section-label">
+      <i data-lucide="list-checks" class="icon-label"></i>
+      Impian Kita
+    </div>
+    <h2 class="section-title">Bucket List Kita</h2>
+    <p class="section-sub">Hal-hal yang ingin kita lakukan bersama</p>
+
+    <div class="bucket-progress-wrap">
+      <div class="bucket-progress-bar" id="bucket-bar"></div>
+    </div>
+    <p class="bucket-progress-label" id="bucket-label">1 dari 6 tercapai</p>
+
+    <div class="bucket-grid" id="bucket-grid">
+
+      <div class="bucket-item done" data-aos>
+        <div class="bucket-check">
+          <i data-lucide="check" class="icon-check"></i>
+        </div>
+        <div class="bucket-content">
+          <h4>Foto Studio Bersama</h4>
+          <p>Mengabadikan momen terbaik kita dalam foto studio yang selalu bisa kita kenang</p>
+        </div>
+      </div>
+
+      <div class="bucket-item" data-aos onclick="toggleBucket(this)">
+        <div class="bucket-check">
+          <i data-lucide="circle" class="icon-check"></i>
+        </div>
+        <div class="bucket-content">
+          <h4>Menjelajahi Alam & Melihat Laut</h4>
+          <p>Berjalan di bawah rindangnya pepohonan dan menatap hamparan laut luas berdua</p>
+        </div>
+      </div>
+
+      <div class="bucket-item" data-aos onclick="toggleBucket(this)">
+        <div class="bucket-check">
+          <i data-lucide="circle" class="icon-check"></i>
+        </div>
+        <div class="bucket-content">
+          <h4>Foto Candid Alami</h4>
+          <p>Mengabadikan momen jujur dan tawa natural kita di tempat-tempat yang indah</p>
+        </div>
+      </div>
+
+      <div class="bucket-item" data-aos onclick="toggleBucket(this)">
+        <div class="bucket-check">
+          <i data-lucide="circle" class="icon-check"></i>
+        </div>
+        <div class="bucket-content">
+          <h4>Saling Mendukung Meraih Cita-Cita</h4>
+          <p>Saling menemani dan berdiri di garda terdepan untuk mendukung kesuksesan satu sama lain</p>
+        </div>
+      </div>
+
+      <div class="bucket-item" data-aos onclick="toggleBucket(this)">
+        <div class="bucket-check">
+          <i data-lucide="circle" class="icon-check"></i>
+        </div>
+        <div class="bucket-content">
+          <h4>Ibadah Bersama ke Tanah Suci</h4>
+          <p>Menginjakkan kaki di Makkah dan Madinah berdua dengan hati yang bersyukur</p>
+        </div>
+      </div>
+
+      <div class="bucket-item bucket-special" data-aos onclick="toggleBucket(this)">
+        <div class="bucket-check">
+          <i data-lucide="circle" class="icon-check"></i>
+        </div>
+        <div class="bucket-content">
+          <h4>Menikah & Menua Bersama</h4>
+          <p>Menyatukan janji suci selamanya di hadapan Allah dan orang-orang tercinta</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--              VOUCHER CINTA                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="vouchers" class="vouchers-section" data-aos>
+    <div class="section-label">
+      <i data-lucide="ticket" class="icon-label"></i>
+      Tanda Kasih
+    </div>
+    <h2 class="section-title">Voucher Cinta</h2>
+    <p class="section-sub">Kirim pesan ke WhatsApp untuk menukarkan voucher cinta ini.</p>
+
+    <div class="vouchers-grid">
+      <!-- Voucher 1 -->
+      <div class="voucher-card" data-aos>
+        <div class="v-card-inner card-pink">
+          <div class="v-header">
+            <span class="v-badge">MAKAN SANTAI</span>
+            <span class="v-limit">S &amp; K Berlaku</span>
+          </div>
+          <h3 class="v-title">Makan Santai Romantis</h3>
+          <p class="v-desc">Sebuah undangan makan santai di tempat santai pilihanmu untuk menikmati waktu dan obrolan
+            hangat berdua bersamaku.</p>
+          <button class="v-claim-btn" onclick="claimVoucher('Makan Santai Romantis 🍽️')">
+            <i data-lucide="send" class="icon-xs"></i> Tukarkan Voucher
+          </button>
+        </div>
+      </div>
+
+      <!-- Voucher 2 -->
+      <div class="voucher-card" data-aos>
+        <div class="v-card-inner card-gold">
+          <div class="v-header">
+            <span class="v-badge">TEMAN CERITA</span>
+            <span class="v-limit">S &amp; K Berlaku</span>
+          </div>
+          <h3 class="v-title">Dekapan Hangat &amp; Teman Cerita</h3>
+          <p class="v-desc">Saat hari terasa begitu melelahkan, gunakan kupon ini untuk mendapatkan dekapan hangat dan
+            telinga yang siap mendengarkan seluruh ceritamu.</p>
+          <button class="v-claim-btn" onclick="claimVoucher('Peluk Hangat %26 Dengar Cerita 🤗')">
+            <i data-lucide="send" class="icon-xs"></i> Tukarkan Voucher
+          </button>
+        </div>
+      </div>
+
+      <!-- Voucher 3 -->
+      <div class="voucher-card" data-aos>
+        <div class="v-card-inner card-blue">
+          <div class="v-header">
+            <span class="v-badge">LANGKAH BERSAMA</span>
+            <span class="v-limit">S &amp; K Berlaku</span>
+          </div>
+          <h3 class="v-title">Pergi Jalan-Jalan Santai</h3>
+          <p class="v-desc">Mari sejenak menjauh dari hiruk-pikuk rutinitas dan melangkah santai menikmati hari yang
+            teduh berdua bersamaku.</p>
+          <button class="v-claim-btn" onclick="claimVoucher('Jalan-Jalan Berdua 🌊')">
+            <i data-lucide="send" class="icon-xs"></i> Tukarkan Voucher
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Syarat & Ketentuan Lucu -->
+    <div class="vouchers-rules" data-aos>
+      <h4>Syarat &amp; Ketentuan Sederhana:</h4>
+      <ul>
+        <li>Berlaku di kala waktu senggang (tidak saat bekerja, menuntut ilmu, atau beristirahat).</li>
+        <li>Penggunaan disarankan diajukan beberapa jam sebelumnya agar persiapan pertemuan kita terasa lebih manis.
+        </li>
+        <li>Voucher ini tidak dapat diuangkan, melainkan ditukar dengan kehadiran tulus dan senyuman terbaikmu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--           ZONA INTERAKTIF KITA              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="interactive-zone" class="interactive-section">
+    <div class="section-label">
+      <i data-lucide="gamepad-2" class="icon-label"></i>
+      Zona Interaktif
+    </div>
+    <h2 class="section-title">Keseruan Kita</h2>
+    <p class="section-sub">Mari bermain sejenak dan bersenang-senang berdua</p>
+
+    <div class="interactive-container" data-aos>
+      <!-- Tabs header -->
+      <div class="interactive-tabs">
+        <button class="tab-btn active" id="btn-tab-love-calc" onclick="switchInteractiveTab('love-calc')">
+          <i data-lucide="heart" class="icon-sm"></i>
+          <span>Kalkulator Cinta</span>
+        </button>
+        <button class="tab-btn" id="btn-tab-spin-wheel" onclick="switchInteractiveTab('spin-wheel')">
+          <i data-lucide="sparkles" class="icon-sm"></i>
+          <span>Roda Keputusan</span>
+        </button>
+        <button class="tab-btn" id="btn-tab-truth-dare" onclick="switchInteractiveTab('truth-dare')">
+          <i data-lucide="message-circle" class="icon-sm"></i>
+          <span>Truth or Dare</span>
+        </button>
+      </div>
+
+      <!-- Tab Content: Love Calculator -->
+      <div id="content-love-calc" class="interactive-tab-content active">
+        <div class="love-calc-wrap">
+          <p class="tab-desc">Masukkan nama kita dan lihat seberapa cocok detak jantung kita!</p>
+          <div class="love-calc-inputs">
+            <div class="input-field-wrap">
+              <label for="calc-name1">Nama Kamu</label>
+              <input type="text" id="calc-name1" placeholder="Nama kamu..." value="Zuhrul" />
+            </div>
+            <div class="heart-pulse-box">
+              <svg class="heart-pulse-svg" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+              </svg>
+            </div>
+            <div class="input-field-wrap">
+              <label for="calc-name2">Nama Pasangan</label>
+              <input type="text" id="calc-name2" placeholder="Nama dia..." value="Kalya" />
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calculateLove()">
+            <i data-lucide="heart-handshake" class="icon-sm"></i> Hitung Kecocokan
+          </button>
+
+          <div id="love-calc-result" class="love-calc-result hidden">
+            <div class="result-number-wrap">
+              <span class="result-percentage" id="love-percentage">0%</span>
+            </div>
+            <p class="result-message" id="love-message"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Spin the Wheel -->
+      <div id="content-spin-wheel" class="interactive-tab-content">
+        <div class="spin-wheel-wrap">
+          <p class="tab-desc">Bingung mau ngapain hari ini? Putar roda takdir cinta kita!</p>
+
+          <div class="wheel-outer-container">
+            <div class="wheel-pointer">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="pointer-svg">
+                <path d="M12 21l-8-12h16z" />
+              </svg>
+            </div>
+            <div class="wheel-canvas-container">
+              <canvas id="wheel-canvas" width="340" height="340"></canvas>
+              <button class="wheel-spin-btn" id="spin-button" onclick="spinWheel()">SPIN</button>
+            </div>
+          </div>
+
+          <div id="wheel-result" class="wheel-result hidden">
+            <div class="wheel-result-title">🎯 Hasil Roda Takdir:</div>
+            <p class="wheel-result-text" id="wheel-result-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Truth or Dare -->
+      <div id="content-truth-dare" class="interactive-tab-content">
+        <div class="truth-dare-wrap">
+          <p class="tab-desc">Pilih Truth untuk jujur, atau Dare untuk tantangan seru!</p>
+          <div class="td-buttons">
+            <button class="td-btn btn-truth" onclick="getTruth()">
+              <i data-lucide="help-circle" class="icon-sm"></i> Truth (Jujur)
+            </button>
+            <button class="td-btn btn-dare" onclick="getDare()">
+              <i data-lucide="flame" class="icon-sm"></i> Dare (Tantangan)
+            </button>
+          </div>
+
+          <div id="td-card" class="td-card hidden">
+            <div class="td-card-badge" id="td-badge">TRUTH</div>
+            <p class="td-card-text" id="td-text"></p>
+            <div class="td-card-footer">
+              <button class="td-done-btn" onclick="doneTruthDare()">Selesai Lakukan ✅</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--              UNTUK KITA                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="untuk-kita" class="untuk-kita-section">
+    <div class="uk-bg-orbs">
+      <div class="uk-orb uk-orb1"></div>
+      <div class="uk-orb uk-orb2"></div>
+      <div class="uk-orb uk-orb3"></div>
+    </div>
+
+    <div class="uk-header" data-aos>
+      <div class="section-label">
+        <i data-lucide="heart" class="icon-label"></i>
+        Untuk Kita
+      </div>
+      <h2 class="section-title">Untuk Kita</h2>
+      <p class="uk-intro-text">Di antara miliaran jiwa di bumi, semesta menuntun langkah kita<br
+          class="br-desktop" />untuk saling menemukan arah pulang.</p>
+      <p class="uk-intro-sub">Kamu dan aku.</p>
+    </div>
+
+
+
+    <!-- TENTANG KITA -->
+    <div class="uk-tentang-kita" data-aos>
+      <div class="uk-tk-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+        </svg>
+      </div>
+      <h3>Tentang Kita</h3>
+      <div class="uk-tk-quote">
+        <p>Kamu pernah berkata bahwa salah satu hal yang paling kamu syukuri tahun ini adalah bertemu dengan Moch Zuhrul
+          Umam.</p>
+        <p>Jujur... aku membaca kalimat itu berkali-kali.</p>
+        <p>Bukan karena aku tidak percaya.<br />Tetapi karena rasanya <em>hangat</em> mengetahui bahwa di antara begitu
+          banyak hal baik dalam hidupmu, ternyata ada namaku di sana.</p>
+        <p>Dan jika aku ditanya hal apa yang paling aku syukuri, jawabannya adalah dipertemukan dengan sosok sepertimu —
+          yang <strong>ceria</strong>, yang <strong>sabar</strong>, dan senantiasa meneduhkan hari-hari yang kulalui.
+        </p>
+      </div>
+    </div>
+
+
+
+
+
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--              SURAT RAHASIA                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="secret-letter" class="letter-section">
+    <div class="section-label">
+      <i data-lucide="lock" class="icon-label"></i>
+      Hanya Untukmu
+    </div>
+    <h2 class="section-title">Surat Rahasia</h2>
+    <p class="section-sub">Ada sesuatu yang ingin aku sampaikan...</p>
+
+    <div class="letter-btn-wrap">
+      <button class="letter-open-btn" onclick="openLetter()">
+        <i data-lucide="lock-keyhole" class="icon-sm lock-icon"></i>
+        <span>Buka Pesan Rahasia</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Letter Modal -->
+  <div id="letter-modal" class="letter-modal hidden">
+    <div class="letter-backdrop" onclick="closeLetter()"></div>
+    <div class="letter-box">
+      <button class="letter-close" onclick="closeLetter()">
+        <i data-lucide="x" class="icon-sm"></i>
+      </button>
+      <div class="letter-header">
+        <div class="letter-wax-seal">
+          <i data-lucide="mail" class="icon-seal"></i>
+        </div>
+        <h3>Surat Untukmu</h3>
+        <p class="letter-date" id="letter-date"></p>
+      </div>
+      <div class="letter-body">
+        <p id="letter-text" class="letter-typing"></p>
+      </div>
+      <div class="letter-footer">
+        <p>Dengan sepenuh hati,</p>
+        <p class="letter-sign">— Yang Selalu Mencintaimu</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--            PENUTUP / CLOSING                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="closing" class="closing-section">
+    <canvas id="stars-canvas" class="stars-canvas"></canvas>
+
+    <div class="closing-content">
+      <div class="closing-moon">
+        <i data-lucide="moon" class="icon-closing-moon"></i>
+      </div>
+      <div class="closing-stars-deco">✦ ✧ ✦</div>
+
+      <blockquote class="closing-quote">
+        "Pernah dipertemukan denganmu adalah salah satu cara Tuhan menunjukkan<br class="br-desktop" />
+        bahwa hidup bisa <span class="closing-highlight">seindah ini.</span>"
+      </blockquote>
+
+      <!-- Pesan akhir yang terharu -->
+      <div class="closing-final-msg" data-aos>
+        <p>Terima kasih telah meluangkan waktu untuk membaca seluruh bait kisah ini.</p>
+        <p>Meskipun sederhana, setiap kata di dalam laman ini kuukir dengan ketulusan yang utuh.</p>
+        <p class="closing-final-love">Aku mencintaimu, Kalya. 🤍</p>
+      </div>
+
+      <div class="closing-hearts">
+        <svg class="closing-heart-svg" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+        </svg>
+        <svg class="closing-heart-svg closing-heart-big" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+        </svg>
+        <svg class="closing-heart-svg" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+        </svg>
+      </div>
+
+      <p class="closing-names">Selalu bersamamu,<br /><strong>Zuhrul</strong></p>
+
+      <button class="scroll-top-btn" onclick="scrollToTop()">
+        <i data-lucide="arrow-up" class="icon-xs"></i>
+        Baca Lagi dari Awal
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
